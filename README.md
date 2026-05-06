@@ -4,7 +4,7 @@
 
 > A fully automated Security Operations Center platform that ingests live threat intelligence, detects malicious activity in real time, automatically responds to threats, and displays everything on a live SOC dashboard.
 
-![CyberShield Dashboard](dashboard_screenshot.png)
+![CyberShield Dashboard](dashboard_screenshot.tiff)
 
 ---
 
