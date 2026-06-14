@@ -1,156 +1,86 @@
-# 🛡️ CyberShield — Automated SOC Platform
+CyberShield — Automated SOC Platform
+Built by Astha Patel | M.S. Information Technology, Arizona State University
 
-**Built by Astha Patel | Security Analyst**
+Why I Built This
+I kept reading about how enterprise SOC teams work — threat feeds, detection engines, incident response pipelines — and I wanted to actually build one, not just study it. Most beginner security projects use static, fake data. I wanted something that pulled real threat intelligence from the same sources that real analysts use.
+CyberShield is the result. It is a fully functioning SOC platform that ingests live malicious indicators, detects threats in real time, auto-generates incidents, and displays everything on a live dashboard.
 
-> A fully automated Security Operations Center platform that ingests live threat intelligence, detects malicious activity in real time, automatically responds to threats, and displays everything on a live SOC dashboard.
+What It Does
+CyberShield has five components that work together end to end:
+ComponentWhat It DoesThreat Intelligence EnginePulls live IOCs from 3 real industry feeds every hourAttack Detection EngineCross-references submitted IPs and domains against 150,000+ threat indicatorsAutomated Incident ResponseAuto-creates incidents with unique IDs, logs all detections, supports firewall API integrationLive SOC DashboardFlask-based dashboard that auto-refreshes every 30 secondsPDF Report GeneratorAuto-generates professional incident reports
 
-![CyberShield Dashboard](dashboard_screenshot.tiff)
+The Data Is Real
+This is not simulated data. CyberShield pulls from:
 
----
+URLhaus (Abuse.ch) — Active malware distribution URLs
+AlienVault OTX — Multi-type threat intelligence from a global community
+Feodo Tracker (Abuse.ch) — Banking Trojan command and control servers
 
-## 🚀 What CyberShield Does
+These are the same feeds used by real enterprise SOC teams. The database currently holds 150,000+ live malicious indicators.
 
-CyberShield is a complete end-to-end security operations platform with 5 components working together:
+Tech Stack
 
-| Component | Description |
-|-----------|-------------|
-| **Threat Intelligence Engine** | Pulls live IOCs from 3 real threat feeds every hour |
-| **Attack Detection Engine** | Cross-references network activity against 75,000+ threat indicators |
-| **Automated Incident Response** | Auto-creates incidents, blocks IPs, logs all events |
-| **Live SOC Dashboard** | Real-time browser dashboard auto-refreshing every 30 seconds |
-| **PDF Report Generator** | Auto-generates professional incident reports |
+Python 3
+Flask (SOC dashboard)
+SQLite (threat intelligence database)
+AlienVault OTX API
+URLhaus API
+Feodo Tracker
+ReportLab (PDF generation)
 
----
 
-## 📊 Platform Statistics
-
-- **75,509+** real threat indicators in database
-- **48,074** malicious IPs tracked
-- **27,391** malicious domains tracked
-- **3 live threat feeds** integrated
-- **100%** detection rate on simulated attacks
-
----
-
-## 🔗 Threat Intelligence Sources
-
-| Feed | Type | Indicators |
-|------|------|------------|
-| URLhaus (Abuse.ch) | Malware distribution URLs | 75,330+ |
-| AlienVault OTX | Multi-type threat intelligence | 164+ |
-| Feodo Tracker (Abuse.ch) | Banking Trojan C2 servers | 15+ |
-
----
-
-## 🛠️ Tech Stack
-
-- **Python 3** — Core platform
-- **Flask** — Web dashboard
-- **SQLite** — Threat intelligence database
-- **AlienVault OTX API** — Threat feed
-- **URLhaus API** — Malware URL feed
-- **Feodo Tracker** — Banking trojan feed
-- **Colorama** — Terminal output
-- **ReportLab** — PDF generation
-
----
-
-## ⚙️ How To Run
-
-### 1. Clone the repository
-```bash
+How to Run It
+bash# Clone the repo
 git clone https://github.com/astha2310/cybershield.git
 cd cybershield
-```
 
-### 2. Install dependencies
-```bash
-pip3 install flask requests scapy colorama reportlab python-dotenv schedule
-```
+# Install dependencies
+pip3 install flask requests colorama reportlab python-dotenv schedule
 
-### 3. Initialize the database
-```bash
+# Initialize the database
 python3 threat_intel/database.py
-```
 
-### 4. Pull live threat intelligence
-```bash
+# Pull live threat intelligence
 python3 threat_intel/feed_collector.py
-```
 
-### 5. Run the detection engine
-```bash
+# Run the detection engine
 python3 detection/detector.py
-```
 
-### 6. Launch the SOC dashboard
-```bash
+# Launch the SOC dashboard
 python3 dashboard/app.py
-```
 
-### 7. Open your browser
-```
+# Open in browser
 http://127.0.0.1:8080
-```
 
----
-
-## 📁 Project Structure
-
-```
+Project Structure
 cybershield/
 ├── threat_intel/
-│   ├── database.py          # SQLite database engine
-│   └── feed_collector.py    # Live threat feed collector
+│   ├── database.py          # SQLite schema and initialization
+│   └── feed_collector.py    # Live feed ingestion from 3 APIs
 ├── detection/
-│   └── detector.py          # Attack detection engine
+│   └── detector.py          # Detection engine with IOC cross-reference
 ├── dashboard/
 │   └── app.py               # Flask SOC dashboard
-├── response/                # Incident response playbooks
 ├── data/
-│   └── cybershield.db       # Threat intelligence database
+│   └── cybershield.db       # Live threat intelligence database
 ├── logs/
-│   └── detections.log       # Detection event logs
+│   └── detections.log       # All detection events
 └── README.md
-```
 
----
+What I Learned
+Building this taught me things that no course covers. Pulling from live APIs means dealing with inconsistent data formats, rate limits, and feeds that go down without warning. The detection engine needed to be fast enough to cross-reference submissions against 150,000+ records without bottlenecking. I also learned how real SOC dashboards are designed not just to display data, but to show the right thing at the right time so analysts can make decisions quickly.
+The most surprising discovery: the overlap between feeds is smaller than you would expect. AlienVault, URLhaus, and Feodo Tracker rarely flag the same indicators. Real threat coverage requires multiple sources.
 
-## 🎯 Detection Capabilities
+What Could Be Added Next
 
-- ✅ Known malicious IP detection
-- ✅ Malicious domain detection
-- ✅ Banking Trojan C2 server identification
-- ✅ Malware distribution URL detection
-- ✅ Automated IP blocking
-- ✅ Incident ID generation and tracking
-- ✅ Real-time event logging
+SIEM integration (forward detections to ELK or Splunk)
+Email alerting for high-severity incidents
+Automated firewall rule generation from confirmed IOCs
+IP geolocation visualization on the dashboard
+Historical trend analysis across detection periods
 
----
 
-## 📸 Dashboard Preview
+Disclaimer
+CyberShield is built for educational purposes and authorized security research only. All threat data is sourced from public feeds. Do not use against systems you do not own.
 
-The live SOC dashboard shows:
-- Real-time threat indicator counts
-- Recent incident timeline
-- Blocked IP list with timestamps
-- Threat feed source breakdown
-- Latest threat indicators feed
-- Severity breakdown chart
-
----
-
-## ⚠️ Disclaimer
-
-CyberShield is built for educational purposes and authorized security research only. All threat intelligence data is sourced from public feeds. Do not use against systems you do not own or have explicit permission to test.
-
----
-
-## 🔗 Related Projects
-
-- [Home Lab SIEM](https://github.com/astha2310/home-lab-siem) — ELK Stack security monitoring with 26,000+ real events
-- [Vulnerability Scanner](https://github.com/astha2310/vulnerability-scanner) — Automated CVE scanner with PDF reports
-
----
-
-*Built by Astha Patel | M.S. Information Technology, Arizona State University | Security Analyst*
+Astha Patel | github.com/astha2310 | linkedin.com/in/asthap23
